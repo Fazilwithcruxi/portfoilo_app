@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
 @import "tailwindcss";
 
 @layer base {
@@ -6,16 +7,17 @@
     --bg-color: #080808;
     --text-primary: #ffffff;
     --text-secondary: #94a3b8;
-    --accent-primary: #fbbf24;
-    --accent-secondary: #f59e0b;
+    --accent-primary: #00BFFF;
+    --accent-secondary: #1E90FF;
     --glass-bg: rgba(255, 255, 255, 0.03);
     --glass-border: rgba(255, 255, 255, 0.08);
 
-    font-family: 'Poppins', 'Inter', system-ui, -apple-system, sans-serif;
+    font-family: 'Outfit', 'Samsung Sans', system-ui, -apple-system, sans-serif;
   }
 
   body {
-    @apply bg-black text-white;
+    background-color: #000000;
+    color: #ffffff;
     overflow-x: hidden;
     scroll-behavior: smooth;
   }
@@ -30,7 +32,7 @@
   }
 
   .gradient-text {
-    background: linear-gradient(to right, #fbbf24, #f59e0b);
+    background: linear-gradient(to right, #00BFFF, #1E90FF);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -48,8 +50,8 @@
     /* Modern rounded corners */
     overflow: hidden;
     position: relative;
-    box-shadow: 0 25px 50px -12px rgba(251, 191, 36, 0.15);
-    /* Yellow ambient glow */
+    box-shadow: 0 25px 50px -12px rgba(0, 191, 255, 0.35);
+    /* Bright Cyan ambient glow */
     margin: 0 auto;
     transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
   }

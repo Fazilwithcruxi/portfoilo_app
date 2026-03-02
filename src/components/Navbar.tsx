@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
-import { Github, Linkedin, Mail, Menu, X, Sun } from 'lucide-react';
+import { Linkedin, Menu, X, Sun } from 'lucide-react';
+import { FaGithub, FaMedium } from 'react-icons/fa6';
 import { useState } from 'react';
 
 const Navbar = () => {
@@ -8,6 +9,7 @@ const Navbar = () => {
   const navLinks = [
     { name: 'Home', href: '#home' },
     { name: 'About', href: '#about' },
+    { name: 'Hall of Fame', href: '#hall-of-fame' },
     { name: 'Projects', href: '#projects' },
     { name: 'Contact', href: '#contact' },
   ];
@@ -20,7 +22,8 @@ const Navbar = () => {
           animate={{ opacity: 1, x: 0 }}
           className="flex items-center gap-2"
         >
-          <Sun size={28} className="text-yellow-500 animate-spin-slow" />
+          <Sun size={28} className="text-[#00BFFF] animate-spin-slow" />
+          <span className="text-white font-bold text-xl tracking-wide">Portfolio</span>
         </motion.div>
 
         {/* Desktop Links */}
@@ -37,8 +40,9 @@ const Navbar = () => {
         </div>
 
         <div className="hidden md:flex items-center gap-4">
-          <a href="#"><Github size={20} className="text-secondary hover:text-white transition-colors" /></a>
-          <a href="#"><Linkedin size={20} className="text-secondary hover:text-white transition-colors" /></a>
+          <a href="https://github.com/PEXKIDDY" target="_blank" rel="noopener noreferrer"><FaGithub size={20} className="text-secondary hover:text-white transition-colors" /></a>
+          <a href="https://www.linkedin.com/in/sai-jayanth-066589242/" target="_blank" rel="noopener noreferrer"><Linkedin size={20} className="text-secondary hover:text-white transition-colors" /></a>
+          <a href="https://medium.com/@saijayanth25dec2003" target="_blank" rel="noopener noreferrer"><FaMedium size={20} className="text-secondary hover:text-white transition-colors" /></a>
         </div>
 
         {/* Mobile Menu Button */}
@@ -64,6 +68,11 @@ const Navbar = () => {
               {link.name}
             </a>
           ))}
+          <div className="flex justify-center gap-6 mt-4 pt-4 border-t border-white/10">
+            <a href="https://github.com/PEXKIDDY" target="_blank" rel="noopener noreferrer"><FaGithub size={24} className="text-secondary" /></a>
+            <a href="https://www.linkedin.com/in/sai-jayanth-066589242/" target="_blank" rel="noopener noreferrer"><Linkedin size={24} className="text-secondary" /></a>
+            <a href="https://medium.com/@saijayanth25dec2003" target="_blank" rel="noopener noreferrer"><FaMedium size={24} className="text-secondary" /></a>
+          </div>
         </motion.div>
       )}
     </nav>

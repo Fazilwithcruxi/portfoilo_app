@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Globe, Mail, Linkedin, Sun, Award } from 'lucide-react';
+import { Mail, Linkedin, Award } from 'lucide-react';
+import { FaGithub, FaMedium } from 'react-icons/fa6';
 
 const roles = ["Engineer", "Cybersecurity Specialist", "Researcher"];
 
@@ -18,23 +19,12 @@ const Hero = () => {
         <section id="home" className="relative min-h-screen pt-24 pb-16 flex items-center bg-black overflow-hidden z-0">
             {/* Background embellishments */}
             <div className="absolute top-0 right-0 w-full h-full pointer-events-none -z-10">
-                <div className="absolute top-1/4 -right-1/4 w-[600px] h-[600px] bg-yellow-600/10 blur-[150px] rounded-full" />
+                <div className="absolute top-1/4 -right-1/4 w-[600px] h-[600px] bg-[#00BFFF]/10 blur-[150px] rounded-full" />
                 <div className="absolute -bottom-1/4 -left-1/4 w-[500px] h-[500px] bg-neutral-800/50 blur-[150px] rounded-full" />
             </div>
 
             <div className="w-full max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
-
-                {/* Top Badge positioned inline for robust layout */}
-                <motion.div
-                    initial={{ opacity: 0, y: -20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    className="inline-flex items-center gap-3 px-6 py-2 rounded-full border border-white/20 bg-white/5 backdrop-blur-md text-white font-bold mb-12 lg:mb-16"
-                >
-                    <Sun size={20} className="text-yellow-500 animate-spin-slow" />
-                    <span>Portfolio</span>
-                </motion.div>
-
-                <div className="grid lg:grid-cols-2 gap-12 lg:gap-8 items-center">
+                <div className="grid lg:grid-cols-2 gap-12 lg:gap-8 items-center mt-8 lg:mt-16">
 
                     {/* Left Side Content */}
                     <motion.div
@@ -46,8 +36,8 @@ const Hero = () => {
                         <h2 className="text-xl md:text-3xl text-zinc-400 font-semibold mb-2">
                             Hello, I'm
                         </h2>
-                        <h1 className="text-6xl sm:text-7xl lg:text-8xl xl:text-9xl font-black tracking-tighter text-white mb-4">
-                            Jayanth <span className="text-yellow-500">S</span>
+                        <h1 className="text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-black tracking-tighter text-white mb-4">
+                            Sai Jayanth
                         </h1>
 
                         <div className="h-12 md:h-16 overflow-hidden mb-8">
@@ -58,7 +48,7 @@ const Hero = () => {
                                     animate={{ y: 0, opacity: 1 }}
                                     exit={{ y: -20, opacity: 0 }}
                                     transition={{ duration: 0.5 }}
-                                    className="text-3xl md:text-5xl text-yellow-500 font-bold tracking-tight"
+                                    className="text-3xl md:text-5xl text-[#00BFFF] font-bold tracking-tight"
                                 >
                                     {roles[roleIndex]}
                                 </motion.h3>
@@ -66,44 +56,65 @@ const Hero = () => {
                         </div>
 
                         <div className="space-y-8 max-w-2xl">
-                            <p className="text-zinc-400 text-lg md:text-xl leading-relaxed font-medium">
-                                I am an Engineering graduate from <span className="text-white font-bold">Manipal Institute of Technology Bengaluru</span>.
-                                Specializing in vehicle cybersecurity research and digital forensics.
-                            </p>
+                            <div className="text-zinc-400 text-lg md:text-xl leading-relaxed font-medium">
+                                <p>
+                                    <span className="text-white font-bold">Cybersecurity Researcher</span> and <span className="text-white font-bold">Cyber Security Analyst</span> from Manipal Institute of Technology Bengaluru.
+                                </p>
+                            </div>
 
-                            <motion.div
-                                whileHover={{ scale: 1.02 }}
-                                className="inline-flex items-center gap-4 p-5 glass rounded-3xl border border-white/10 bg-white/5"
-                            >
-                                <div className="p-3 bg-yellow-500/10 rounded-2xl">
-                                    <Award className="text-yellow-500" size={28} />
-                                </div>
-                                <div>
-                                    <p className="text-xs text-yellow-500/80 uppercase tracking-widest font-bold mb-1">Achievement</p>
-                                    <p className="text-base sm:text-lg font-bold text-white leading-tight">
-                                        Best Innovative Poster Award<br />(Turinger 2025)
-                                    </p>
-                                </div>
-                            </motion.div>
+                            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6">
+                                <motion.div
+                                    whileHover={{ scale: 1.02 }}
+                                    className="inline-flex items-center gap-4 p-5 glass rounded-3xl border border-yellow-500/30 bg-yellow-500/5 shadow-[0_0_15px_rgba(234,179,8,0.15)]"
+                                >
+                                    <div className="p-3 bg-yellow-500/20 rounded-2xl">
+                                        <Award className="text-yellow-500" size={28} />
+                                    </div>
+                                    <div>
+                                        <p className="text-xs text-yellow-500/80 uppercase tracking-widest font-bold mb-1">Achievement</p>
+                                        <p className="text-base sm:text-lg font-bold text-white leading-tight">
+                                            Best Innovative Poster Award<br />(Turinger 2025)
+                                        </p>
+                                    </div>
+                                </motion.div>
+
+                                <motion.div
+                                    whileHover={{ scale: 1.05 }}
+                                    className="w-24 h-24 md:w-32 md:h-32 flex-shrink-0"
+                                    title="Google Certified"
+                                >
+                                    <img
+                                        src="/google badge.png"
+                                        alt="Google Cybersecurity Professional Badge"
+                                        className="w-full h-full object-contain filter drop-shadow-[0_0_15px_rgba(255,255,255,0.2)]"
+                                    />
+                                </motion.div>
+                            </div>
 
                             <div className="flex flex-col sm:flex-row items-center gap-6 pt-4">
-                                <motion.button
+                                <motion.a
+                                    href="/Saijayanth  final  resume.pdf"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
                                     whileHover={{ scale: 1.05 }}
                                     whileTap={{ scale: 0.95 }}
-                                    className="px-10 py-4 bg-yellow-500 text-black font-bold rounded-full text-lg shadow-lg shadow-yellow-500/20 w-full sm:w-auto"
+                                    className="px-10 py-4 bg-[#00BFFF] text-black font-bold rounded-full text-lg shadow-lg shadow-[#00BFFF]/20 w-full sm:w-auto text-center inline-block"
                                 >
-                                    See My Work
-                                </motion.button>
+                                    Resume
+                                </motion.a>
 
                                 {/* Social Icons inline */}
                                 <div className="flex gap-4">
-                                    <motion.a whileHover={{ y: -4, scale: 1.1 }} href="https://www.linkedin.com/in/sai-jayanth-066589242/" target="_blank" rel="noopener noreferrer" className="w-14 h-14 rounded-full border-2 border-zinc-800 hover:border-yellow-500 text-zinc-400 hover:text-yellow-500 hover:bg-yellow-500/10 flex items-center justify-center transition-colors">
+                                    <motion.a whileHover={{ y: -4, scale: 1.1 }} href="https://www.linkedin.com/in/sai-jayanth-066589242/" target="_blank" rel="noopener noreferrer" className="w-14 h-14 rounded-full border-2 border-zinc-800 hover:border-[#00BFFF] text-zinc-400 hover:text-[#00BFFF] hover:bg-[#00BFFF]/10 flex items-center justify-center transition-colors">
                                         <Linkedin size={24} />
                                     </motion.a>
-                                    <motion.a whileHover={{ y: -4, scale: 1.1 }} href="https://github.com" target="_blank" rel="noopener noreferrer" className="w-14 h-14 rounded-full border-2 border-zinc-800 hover:border-yellow-500 text-zinc-400 hover:text-yellow-500 hover:bg-yellow-500/10 flex items-center justify-center transition-colors">
-                                        <Globe size={24} />
+                                    <motion.a whileHover={{ y: -4, scale: 1.1 }} href="https://github.com/PEXKIDDY" target="_blank" rel="noopener noreferrer" className="w-14 h-14 rounded-full border-2 border-zinc-800 hover:border-[#00BFFF] text-zinc-400 hover:text-[#00BFFF] hover:bg-[#00BFFF]/10 flex items-center justify-center transition-colors">
+                                        <FaGithub size={24} />
                                     </motion.a>
-                                    <motion.a whileHover={{ y: -4, scale: 1.1 }} href="mailto:contact@jayanth.dev" className="w-14 h-14 rounded-full border-2 border-zinc-800 hover:border-yellow-500 text-zinc-400 hover:text-yellow-500 hover:bg-yellow-500/10 flex items-center justify-center transition-colors">
+                                    <motion.a whileHover={{ y: -4, scale: 1.1 }} href="https://medium.com/@saijayanth25dec2003" target="_blank" rel="noopener noreferrer" className="w-14 h-14 rounded-full border-2 border-zinc-800 hover:border-[#00BFFF] text-zinc-400 hover:text-[#00BFFF] hover:bg-[#00BFFF]/10 flex items-center justify-center transition-colors">
+                                        <FaMedium size={24} />
+                                    </motion.a>
+                                    <motion.a whileHover={{ y: -4, scale: 1.1 }} href="mailto:saijayanth9247@gmail.com" className="w-14 h-14 rounded-full border-2 border-zinc-800 hover:border-[#00BFFF] text-zinc-400 hover:text-[#00BFFF] hover:bg-[#00BFFF]/10 flex items-center justify-center transition-colors">
                                         <Mail size={24} />
                                     </motion.a>
                                 </div>
@@ -116,13 +127,13 @@ const Hero = () => {
                         initial={{ opacity: 0, scale: 0.9 }}
                         animate={{ opacity: 1, scale: 1 }}
                         transition={{ duration: 1, ease: "circOut", delay: 0.2 }}
-                        className="flex justify-center lg:justify-end items-center order-1 lg:order-2 w-full"
+                        className="relative flex justify-center lg:justify-end items-center order-1 lg:order-2 w-full"
                     >
-                        <div className="hero-image-box w-[350px] md:w-[450px] max-w-full aspect-[4/5] md:aspect-square mx-auto lg:mx-0">
+                        <div className="relative hero-image-box w-[350px] md:w-[450px] max-w-full aspect-[4/5] md:aspect-square mx-auto lg:mx-0">
                             <img
                                 src="/sai jayanth image.jpeg"
                                 alt="Sai Jayanth"
-                                className="w-full h-full object-cover object-top grayscale hover:grayscale-0 transition-all duration-1000"
+                                className="w-full h-full object-cover object-top grayscale hover:grayscale-0 transition-all duration-1000 rounded-3xl"
                             />
                         </div>
                     </motion.div>
